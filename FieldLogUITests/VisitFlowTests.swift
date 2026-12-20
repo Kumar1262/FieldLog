@@ -15,6 +15,10 @@ final class VisitFlowTests: XCTestCase {
         shop.tap()
         shop.typeText("Willow Bakery")
         app.buttons["Order placed"].tap()
+        let save = app.buttons["Save visit"]
+        XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        // Let the keyboard dismissal finish before taking the reference image.
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         capture("Log visit", app: app)
         app.buttons["Save visit"].tap()
         XCTAssertTrue(app.staticTexts["Pending"].waitForExistence(timeout: 5))

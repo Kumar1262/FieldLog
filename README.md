@@ -2,6 +2,14 @@
 
 An iPhone app for logging shop visits between stops, even without a signal. Save a visit, put the phone away, and check its sync status when you come back.
 
+[Watch the 14-second offline save and relaunch demo](docs/FieldLog.mp4)
+
+<p>
+  <img src="docs/today.png" width="30%" alt="Today’s visits before the first stop">
+  <img src="docs/form.png" width="30%" alt="Logging an order at Willow Bakery">
+  <img src="docs/pending.png" width="30%" alt="Willow Bakery still pending after an offline restart">
+</p>
+
 ## Run
 
 From the cloned repository on a Mac with Xcode selected and an iOS 17 or newer iPhone simulator installed, run
@@ -33,6 +41,10 @@ bash run.sh test
 ```
 
 Or press **⌘U** in Xcode. The [Swift Testing suite](FieldLogTests/SyncTests.swift) exercises persistence across reopening, failed uploads, retry deadlines, queue ordering and duplicate delivery. The [UI test](FieldLogUITests/VisitFlowTests.swift) saves a visit offline and verifies it after terminating and relaunching the app. It uses a separate store for each run.
+
+### Verification
+
+On an iPhone 17 simulator running iOS 26.4.1, all four sync tests and the UI test passed. The UI test opened the app in offline mode, saved an order at Willow Bakery, terminated the process, then checked the shop name, outcome and pending status on relaunch. The recording above comes from this test.
 
 ## Design choices
 
