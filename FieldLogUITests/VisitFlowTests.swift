@@ -31,6 +31,24 @@ final class VisitFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testUnavailableCameraLeavesFormUsable() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FIELDLOG_TEST_ID"] = UUID().uuidString
+        app.launchArguments = ["-noCamera"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Log visit"].waitForExistence(timeout: 12))
+        app.buttons["Log visit"].tap()
+        let camera = app.buttons["Take photo"]
+        XCTAssertTrue(camera.waitForExistence(timeout: 5))
+        camera.tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.staticTexts["Camera unavailable"].waitForExistence(timeout: 5))
+        alert.buttons["OK"].tap()
+        XCTAssertTrue(app.buttons["Choose photo"].isEnabled)
+        XCTAssertTrue(app.textFields["Enter shop name"].exists)
+    }
+
+    @MainActor
     private func capture(_ name: String, app: XCUIApplication) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name

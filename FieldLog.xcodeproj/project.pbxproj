@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0369CE4243A7E27390BD518C /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E697091CCC0F30C50EBEE9 /* Sync.swift */; };
 		0EE36E824D2B27513214A469 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76EFD5061FAAE375BD0A624A /* Foundation.framework */; };
+		3D5970F92F32B885C6A6AEDA /* ShopPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F143E2B580522F7B2912458 /* ShopPhotoPicker.swift */; };
 		4B4EDA50DA068734696AA56C /* SyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88144009941259159E01B919 /* SyncTests.swift */; };
 		896682101286605A3289857C /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3101DCD437E726504AD5600B /* TodayView.swift */; };
 		A07B88AB64E4A59E0563076B /* Visit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3DFA65C206803DC17C1FA2F /* Visit.swift */; };
@@ -44,6 +45,7 @@
 		38BF8857C7D159E2FEF9AA92 /* Style.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
 		4EABF2F5447E9390BAD5F3A6 /* FieldLogApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FieldLogApp.swift; sourceTree = "<group>"; };
 		76EFD5061FAAE375BD0A624A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		7F143E2B580522F7B2912458 /* ShopPhotoPicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShopPhotoPicker.swift; sourceTree = "<group>"; };
 		88144009941259159E01B919 /* SyncTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncTests.swift; sourceTree = "<group>"; };
 		8A8DFB19E5AC2CF09C9AEB59 /* FieldLogUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FieldLogUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B7BDD68410AE2DCFEE38089 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -102,6 +104,7 @@
 				C3DFA65C206803DC17C1FA2F /* Visit.swift */,
 				26CA9DABCA534A33C6CF4C3D /* VisitForm.swift */,
 				9B7BDD68410AE2DCFEE38089 /* Assets.xcassets */,
+				7F143E2B580522F7B2912458 /* ShopPhotoPicker.swift */,
 			);
 			name = FieldLog;
 			path = FieldLog;
@@ -291,6 +294,7 @@
 				896682101286605A3289857C /* TodayView.swift in Sources */,
 				A07B88AB64E4A59E0563076B /* Visit.swift in Sources */,
 				BAA6B07E9B1A3633212F5C5C /* VisitForm.swift in Sources */,
+				3D5970F92F32B885C6A6AEDA /* ShopPhotoPicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -430,6 +434,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the shop front to attach to this visit.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -534,6 +539,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the shop front to attach to this visit.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

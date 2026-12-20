@@ -2,7 +2,7 @@
 
 ## Save path
 
-[VisitForm](../FieldLog/VisitForm.swift) requires a nonblank shop name and an explicit outcome. Only the system Photos picker can supply an attachment. The app requests the selected photo, scales it to fit a 1200 × 1200 box and stores JPEG data with the visit. A cloud-only photo may need connectivity to download. The agent can save without it.
+[VisitForm](../FieldLog/VisitForm.swift) requires a nonblank shop name and an explicit outcome. [ShopPhotoPicker](../FieldLog/ShopPhotoPicker.swift) supports live capture with the system camera and selection through the Photos picker. The system camera handles preview, retakes and confirmation. Permission is requested only for live capture. Both paths scale the selected image to fit a 1200 × 1200 box and store JPEG data with the visit. Cancelling a replacement leaves the previous attachment intact. A cloud-only photo may need connectivity to download. The agent can save without it.
 
 [VisitStore](../FieldLog/Sync.swift) inserts a [Visit](../FieldLog/Visit.swift) into SwiftData and calls `save()` before requesting any upload. Autosave is disabled. If the write fails, the context rolls back while the fields stay in the form. If the database cannot open, the app offers a retry and leaves the existing files alone. Unsaved drafts do not survive termination.
 
@@ -26,6 +26,7 @@ The worker checks for new work after every upload. A failure sets a per-visit de
 ## Review checklist
 
 - Try whitespace as the shop name and verify that Save stays disabled.
+- On a physical iPhone, deny camera permission and check that the form and photo library stay available. Enable access in Settings, capture a shop front, retake it, then cancel a replacement and check the first photo remains.
 - Attach a local photo, save offline, restart offline and compare the note and thumbnail.
 - Queue two visits while offline, enable **Fail next upload**, then reconnect. The newer visit should finish while the first waits.
 - Leave the list open across local midnight. The new day starts empty and the old queue continues.

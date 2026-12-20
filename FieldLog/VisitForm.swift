@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 struct VisitForm: View {
@@ -8,7 +7,6 @@ struct VisitForm: View {
     @State private var shop = ""
     @State private var note = ""
     @State private var outcome: Outcome?
-    @State private var selection: PhotosPickerItem?
     @State private var photo: Data?
     @State private var loading = false
     @State private var error: String?
@@ -44,7 +42,7 @@ struct VisitForm: View {
                         TextField("Anything to remember?", text: $note, axis: .vertical)
                             .lineLimit(3...6).focused($editing).fieldStyle()
                     }
-                    photoPicker
+                    ShopPhotoPicker(photo: $photo, loading: $loading)
                     Label("Visits are saved on this phone, even offline.", systemImage: "iphone")
                         .font(.footnote).foregroundStyle(Color.fog)
                 }.padding(20)
@@ -105,44 +103,6 @@ struct VisitForm: View {
         }
     }
 
-    private var photoPicker: some View {
-        let title = photo == nil ? "Add shop photo" : "Change photo"
-        return HStack {
-            if let photo, let image = UIImage(data: photo) {
-                Image(uiImage: image).resizable().scaledToFill()
-                    .frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 10))
-            }
-            if loading { ProgressView() }
-            PhotosPicker(selection: $selection, matching: .images) {
-                Label(title, systemImage: "photo.badge.plus")
-                    .font(.subheadline.bold()).frame(minHeight: 44)
-            }.disabled(loading)
-            Spacer()
-            if photo != nil {
-                Button("Remove photo", systemImage: "trash", role: .destructive) {
-                    selection = nil
-                    photo = nil
-                }.labelStyle(.iconOnly).frame(width: 44, height: 44).disabled(loading)
-            }
-        }
-        .task(id: selection) {
-            guard let selection else { return }
-            loading = true
-            defer { loading = false }
-            do {
-                guard let source = try await selection.loadTransferable(type: Data.self),
-                      let jpeg = await Self.thumbnail(source) else { throw CocoaError(.fileReadCorruptFile) }
-                photo = jpeg
-            } catch {
-                self.error = "Couldn’t load that photo. Pick a photo stored on this phone or save without it."
-            }
-        }
-    }
-
-    nonisolated private static func thumbnail(_ source: Data) async -> Data? {
-        guard let image = UIImage(data: source) else { return nil }
-        return await image.byPreparingThumbnail(ofSize: CGSize(width: 1200, height: 1200))?.jpegData(compressionQuality: 0.78)
-    }
 }
 
 private extension View {

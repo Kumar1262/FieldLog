@@ -2,7 +2,7 @@
 
 An iPhone app for logging shop visits between stops, even without a signal. Save a visit, put the phone away, and check its sync status when you come back.
 
-[Watch the 14-second offline save and relaunch demo](docs/FieldLog.mp4)
+[Watch the offline save and relaunch demo](docs/FieldLog.mp4)
 
 <p>
   <img src="docs/today.png" width="30%" alt="Today’s visits before the first stop">
@@ -27,12 +27,20 @@ The project uses Swift 6 language mode, SwiftUI and SwiftData. It targets iPhone
 ## Try a visit offline
 
 1. Tap the **Online** badge and enable **Simulate offline**. You can also start in this mode with `bash run.sh offline`.
-2. Tap **Log visit**, enter a shop name and choose an outcome. Optionally add a note and a photo from the Photos picker. Tap **Save visit**.
+2. Tap **Log visit**, enter a shop name and choose an outcome. Optionally add a note and a shop photo. Tap **Save visit**.
 3. Look for **Pending**. Stop and relaunch with `bash run.sh offline` to check that the record is still there. The simulation switches reset at launch, so include the flag to stay offline.
 4. On a connected simulator, tap **Offline demo** and turn off **Simulate offline**. Watch the visit change to **Syncing** and then **Synced**.
 5. Turn on **Fail next upload** and save another visit. It shows **Retry queued** before automatically trying again after five seconds.
 
 **Synced** means the local stub accepted a copy in the app container. No data leaves the phone. Deleting the app deletes both copies.
+
+## Add a shop photo
+
+On an iPhone, tap **Take photo** and grant camera access when prompted. Use the live preview, then choose **Retake** or **Use Photo**. You can remove or replace the attachment before saving. Camera capture works offline and the app keeps the image with the visit without writing another copy to your Photos library.
+
+On Simulator, use **Choose photo** to pick an existing picture. If camera access is denied on a phone, the alert offers a shortcut to Settings. Photos are optional, so you can always finish logging a visit.
+
+For a physical iPhone build, select your development team under **Signing & Capabilities** in Xcode and use a unique bundle identifier if prompted.
 
 ## Tests
 
@@ -44,7 +52,7 @@ Or press **⌘U** in Xcode. The [Swift Testing suite](FieldLogTests/SyncTests.sw
 
 ### Verification
 
-On an iPhone 17 simulator running iOS 26.4.1, all four sync tests and the UI test passed. The UI test opened the app in offline mode, saved an order at Willow Bakery, terminated the process, then checked the shop name, outcome and pending status on relaunch. The recording above comes from this test.
+On an iPhone 17 simulator running iOS 26.4.1, all seven tests passed. Four cover sync and persistence, one checks JPEG resizing, and two cover the UI. The offline UI test opened the app in offline mode, saved an order at Willow Bakery, terminated the process, then checked the shop name, outcome and pending status on relaunch. The recording above comes from this test, with the launch wait shortened. The second UI test simulates a missing camera and verifies that the form and Photos picker remain usable. The unsigned iPhone Release build compiled successfully. Live camera capture still needs a physical-device check.
 
 ## Design choices
 

@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
+import UIKit
 @testable import FieldLog
 
 private actor FlakyEndpoint: VisitEndpoint {
@@ -98,5 +99,22 @@ struct SyncTests {
         let saved = try JSONDecoder().decode(VisitPayload.self, from: Data(contentsOf: file))
         #expect(saved.id == visit.id)
         #expect(saved.note == visit.note)
+    }
+}
+
+@MainActor
+struct ShopPhotoTests {
+    @Test func photoIsResizedAndDecodable() async throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let size = CGSize(width: 1800, height: 2400)
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor.systemGreen.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }
+        let data = await ShopPhotoPicker.jpeg(from: image)
+        let jpeg = try #require(data)
+        let decoded = try #require(UIImage(data: jpeg))
+        #expect(decoded.size == CGSize(width: 900, height: 1200))
     }
 }
