@@ -23,7 +23,7 @@ struct SyncTests {
         let id: UUID
         do {
             let db = try ModelContainer(for: Visit.self, configurations: config)
-            let store = VisitStore(context: db.mainContext, endpoint: endpoint)
+            let store = VisitStore(container: db, endpoint: endpoint)
             let visit = Visit(shop: "Elm Market", outcome: .order, note: "Six boxes",
                               photo: Data([1, 2]), created: .now.addingTimeInterval(-86400))
             id = visit.id
@@ -33,7 +33,7 @@ struct SyncTests {
         }
 
         let db = try ModelContainer(for: Visit.self, configurations: config)
-        let store = VisitStore(context: db.mainContext, endpoint: endpoint)
+        let store = VisitStore(container: db, endpoint: endpoint)
         let reopened = try #require(db.mainContext.fetch(FetchDescriptor<Visit>()).first)
         #expect(reopened.id == id)
         #expect(reopened.failures == 1)
@@ -59,7 +59,7 @@ struct SyncTests {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let db = try ModelContainer(for: Visit.self, configurations: config)
         let endpoint = FlakyEndpoint()
-        let store = VisitStore(context: db.mainContext, endpoint: endpoint)
+        let store = VisitStore(container: db, endpoint: endpoint)
         let visit = Visit(shop: "Oak", outcome: .order, note: "")
         try store.save(visit)
         #expect(await endpoint.requests.isEmpty)

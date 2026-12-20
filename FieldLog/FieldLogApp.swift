@@ -12,7 +12,7 @@ struct FieldLogApp: App {
             Group {
                 if let store {
                     TodayView(store: store)
-                        .modelContext(store.context)
+                        .modelContainer(store.container)
                 } else if failed {
                     ContentUnavailableView {
                         Label("Couldn’t open visits", systemImage: "externaldrive.badge.exclamationmark")
@@ -45,7 +45,7 @@ struct FieldLogApp: App {
             let config = ModelConfiguration(url: root.appending(path: "visits.store"), cloudKitDatabase: .none)
             let container = try ModelContainer(for: Visit.self, configurations: config)
             let service = LocalEndpoint(directory: root.appending(path: "Stub"))
-            let store = VisitStore(context: container.mainContext, endpoint: service)
+            let store = VisitStore(container: container, endpoint: service)
             #if DEBUG
             store.simulateOffline = ProcessInfo.processInfo.arguments.contains("-offline")
             #endif

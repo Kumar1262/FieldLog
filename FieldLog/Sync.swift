@@ -22,7 +22,8 @@ actor LocalEndpoint: VisitEndpoint {
 
 @MainActor @Observable
 final class VisitStore {
-    let context: ModelContext
+    let container: ModelContainer
+    private var context: ModelContext { container.mainContext }
     private let endpoint: any VisitEndpoint
     private let monitor = NWPathMonitor()
     private var reachable = false
@@ -36,8 +37,8 @@ final class VisitStore {
     var failNext = false
     var online: Bool { reachable && !simulateOffline }
 
-    init(context: ModelContext, endpoint: any VisitEndpoint) {
-        self.context = context
+    init(container: ModelContainer, endpoint: any VisitEndpoint) {
+        self.container = container
         self.endpoint = endpoint
         context.autosaveEnabled = false
     }
